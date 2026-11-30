@@ -31,11 +31,14 @@ In the sidebar, choose your LLM provider, paste the API key of that provider, an
 | Provider | Default model | Optional environment variable |
 |---|---|---|
 | OpenAI | `gpt-4o-mini` | `OPENAI_API_KEY` |
-| Anthropic (Claude) | `claude-opus-5-5` | `ANTHROPIC_API_KEY` |
+| Anthropic (Claude) | `claude-haiku-5-5` | `ANTHROPIC_API_KEY` |
 | Google Gemini | `gemini-2.5-flash` | `GEMINI_API_KEY` |
+| Ollama | `llama3.2` | none needed for a local server |
 | Other (OpenAI-compatible) | enter your own | `LLM_API_KEY` |
 
-"Other" works with any provider that offers an OpenAI-compatible API, such as Groq, Mistral, DeepSeek, OpenRouter or a local Ollama server. Enter the provider's base URL and model name.
+**Ollama:** install [Ollama](https://ollama.com), download a model (for example `ollama pull llama3.2`) and keep Ollama running. The base URL is filled in as `http://localhost:11434/v1` and no API key is needed. For Ollama Cloud, change the base URL to `https://ollama.com/v1` and paste your Ollama API key.
+
+"Other" works with any provider that offers an OpenAI-compatible API, such as Groq, Mistral, DeepSeek or OpenRouter. Enter the provider's base URL and model name.
 
 ## Model file
 

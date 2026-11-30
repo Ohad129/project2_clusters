@@ -87,27 +87,38 @@ def summarize_cluster(df, labels, cluster_id):
 
 
 # Supported LLM providers: default model, environment variable for the key,
-# and the API address (for providers that use the OpenAI-compatible format)
+# the API address (for providers that use the OpenAI-compatible format)
+# and whether an API key is required
 PROVIDERS = {
     "OpenAI": {
         "model": "gpt-4o-mini",
         "env_key": "OPENAI_API_KEY",
         "base_url": None,
+        "needs_key": True,
     },
     "Anthropic (Claude)": {
-        "model": "claude-opus-5-5",
+        "model": "claude-haiku-5-5",
         "env_key": "ANTHROPIC_API_KEY",
         "base_url": None,
+        "needs_key": True,
     },
     "Google Gemini": {
         "model": "gemini-2.5-flash",
         "env_key": "GEMINI_API_KEY",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "needs_key": True,
+    },
+    "Ollama": {
+        "model": "llama3.2",
+        "env_key": "OLLAMA_API_KEY",
+        "base_url": "http://localhost:11434/v1",
+        "needs_key": False,
     },
     "Other (OpenAI-compatible)": {
         "model": "",
         "env_key": "LLM_API_KEY",
         "base_url": "",
+        "needs_key": False,
     },
 }
 
@@ -130,8 +141,11 @@ def ask_llm(provider, api_key, model_name, base_url, prompt):
                 text = text + response.content[i].text
         return text
 
-    # OpenAI, Gemini and any other OpenAI-compatible provider
+    # OpenAI, Gemini, Ollama and any other OpenAI-compatible provider
     from openai import OpenAI
+    if not api_key:
+        # Local servers like Ollama ignore the key, but the library needs some text
+        api_key = "no-key"
     if base_url:
         client = OpenAI(api_key=api_key, base_url=base_url)
     else:
@@ -201,13 +215,15 @@ with st.sidebar:
     api_key = st.text_input("API key", type="password",
                             value=os.environ.get(settings["env_key"], ""),
                             key=f"api_key_{provider}",
-                            help="Paste the API key of the selected provider")
+                            help="Paste the API key of the selected provider "
+                                 "(not needed for a local Ollama server)")
     model_name = st.text_input("Model", value=settings["model"],
                                key=f"model_{provider}",
                                help="Any model name the selected provider supports")
     base_url = settings["base_url"]
-    if provider == "Other (OpenAI-compatible)":
-        base_url = st.text_input("Base URL", key="base_url_other",
+    if provider == "Ollama" or provider == "Other (OpenAI-compatible)":
+        base_url = st.text_input("Base URL", value=settings["base_url"],
+                                 key=f"base_url_{provider}",
                                  placeholder="https://api.example.com/v1",
                                  help="The OpenAI-compatible address of your provider")
 
@@ -265,7 +281,7 @@ if "elbow" in st.session_state:
             st.session_state["chosen_k"] = int(best_row["K"])
             st.success(f"Best K by Silhouette: {int(best_row['K'])}")
         else:
-            if not api_key:
+            if settings["needs_key"] and not api_key:
                 st.error("An API key is required in the sidebar to ask the LLM")
             else:
                 try:
@@ -323,7 +339,7 @@ if "cluster_table" in st.session_state:
     # ---------------- Step 4 ----------------
     st.header("Step 4 - Names and descriptions with the LLM")
     if st.button("Name the clusters"):
-        if not api_key:
+        if settings["needs_key"] and not api_key:
             st.error("An API key is required in the sidebar")
         else:
             labels = st.session_state["labels"]

@@ -1,0 +1,301 @@
+age,spend,city,plan
+25.0,236.0,Jerusalem,basic
+25.0,219.0,Jerusalem,pro
+27.0,217.0,Haifa,basic
+25.0,87.0,Tel Aviv,basic
+23.0,208.0,Jerusalem,basic
+26.0,199.0,Tel Aviv,basic
+29.0,196.0,Tel Aviv,basic
+28.0,181.0,Jerusalem,basic
+23.0,202.0,Tel Aviv,basic
+21.0,212.0,Jerusalem,basic
+23.0,192.0,Haifa,basic
+25.0,186.0,Haifa,basic
+18.0,237.0,Haifa,basic
+24.0,167.0,Tel Aviv,basic
+21.0,231.0,Tel Aviv,basic
+23.0,205.0,Haifa,basic
+23.0,176.0,Haifa,pro
+24.0,191.0,Jerusalem,basic
+26.0,172.0,Jerusalem,basic
+28.0,220.0,Tel Aviv,basic
+25.0,210.0,Tel Aviv,pro
+29.0,183.0,Jerusalem,basic
+23.0,167.0,Tel Aviv,basic
+26.0,209.0,Haifa,basic
+28.0,229.0,Jerusalem,pro
+25.0,197.0,Jerusalem,basic
+23.0,213.0,Jerusalem,basic
+22.0,189.0,Jerusalem,basic
+24.0,202.0,Tel Aviv,basic
+26.0,191.0,Tel Aviv,basic
+22.0,209.0,Haifa,basic
+24.0,155.0,Jerusalem,basic
+25.0,219.0,Tel Aviv,basic
+27.0,193.0,Tel Aviv,pro
+26.0,211.0,Jerusalem,basic
+26.0,190.0,Tel Aviv,basic
+23.0,210.0,Jerusalem,basic
+25.0,168.0,Tel Aviv,basic
+27.0,236.0,Tel Aviv,basic
+29.0,149.0,Jerusalem,basic
+21.0,169.0,Tel Aviv,basic
+30.0,207.0,Haifa,basic
+29.0,244.0,Jerusalem,basic
+27.0,208.0,Haifa,basic
+26.0,193.0,Tel Aviv,basic
+24.0,157.0,Tel Aviv,basic
+29.0,194.0,Haifa,pro
+31.0,199.0,Jerusalem,basic
+30.0,251.0,Jerusalem,basic
+29.0,219.0,Tel Aviv,basic
+26.0,154.0,Haifa,basic
+21.0,261.0,Tel Aviv,basic
+25.0,188.0,Haifa,basic
+27.0,174.0,Jerusalem,basic
+21.0,244.0,Jerusalem,basic
+26.0,199.0,Haifa,basic
+26.0,189.0,Tel Aviv,basic
+27.0,207.0,Jerusalem,basic
+21.0,225.0,Jerusalem,basic
+23.0,230.0,Haifa,basic
+24.0,159.0,Haifa,basic
+21.0,260.0,Jerusalem,basic
+30.0,228.0,Haifa,pro
+24.0,189.0,Tel Aviv,basic
+26.0,175.0,Jerusalem,basic
+24.0,171.0,Tel Aviv,basic
+30.0,204.0,Jerusalem,basic
+29.0,181.0,Haifa,basic
+27.0,177.0,Jerusalem,basic
+18.0,224.0,Haifa,basic
+25.0,211.0,Haifa,basic
+27.0,188.0,Haifa,basic
+28.0,222.0,Jerusalem,basic
+23.0,241.0,Jerusalem,basic
+30.0,167.0,Haifa,basic
+21.0,182.0,Tel Aviv,basic
+23.0,228.0,Haifa,basic
+28.0,222.0,Jerusalem,basic
+25.0,207.0,Jerusalem,basic
+31.0,235.0,Jerusalem,basic
+26.0,167.0,Jerusalem,pro
+23.0,156.0,Tel Aviv,basic
+24.0,174.0,Haifa,basic
+22.0,204.0,Tel Aviv,basic
+21.0,176.0,Tel Aviv,basic
+27.0,185.0,Tel Aviv,basic
+27.0,171.0,Haifa,basic
+29.0,181.0,Haifa,basic
+23.0,170.0,Haifa,basic
+30.0,211.0,Jerusalem,basic
+24.0,224.0,Jerusalem,basic
+30.0,186.0,Tel Aviv,basic
+24.0,194.0,Haifa,basic
+23.0,183.0,Jerusalem,basic
+26.0,216.0,Haifa,basic
+28.0,203.0,Haifa,basic
+25.0,248.0,Haifa,basic
+23.0,167.0,Tel Aviv,basic
+21.0,211.0,Haifa,basic
+21.0,213.0,Haifa,basic
+42.0,771.0,Haifa,pro
+44.0,847.0,Haifa,pro
+39.0,685.0,Tel Aviv,pro
+36.0,970.0,Tel Aviv,pro
+43.0,693.0,Jerusalem,pro
+35.0,874.0,Tel Aviv,pro
+37.0,710.0,Jerusalem,pro
+42.0,892.0,Haifa,basic
+31.0,769.0,Haifa,pro
+42.0,813.0,Jerusalem,pro
+38.0,804.0,Tel Aviv,pro
+40.0,888.0,Haifa,pro
+40.0,774.0,Jerusalem,pro
+41.0,563.0,Jerusalem,pro
+43.0,739.0,Jerusalem,pro
+37.0,815.0,Tel Aviv,pro
+46.0,765.0,Haifa,pro
+43.0,862.0,Tel Aviv,pro
+43.0,881.0,Haifa,pro
+45.0,788.0,Tel Aviv,pro
+43.0,681.0,Tel Aviv,pro
+43.0,911.0,Haifa,pro
+40.0,887.0,Jerusalem,pro
+34.0,776.0,Tel Aviv,pro
+39.0,969.0,Haifa,pro
+37.0,772.0,Haifa,basic
+34.0,709.0,Jerusalem,pro
+41.0,788.0,Jerusalem,pro
+38.0,886.0,Jerusalem,pro
+36.0,725.0,Tel Aviv,pro
+36.0,956.0,Haifa,basic
+41.0,728.0,Tel Aviv,pro
+41.0,876.0,Tel Aviv,pro
+45.0,844.0,Jerusalem,pro
+40.0,788.0,Haifa,pro
+44.0,886.0,Haifa,pro
+46.0,680.0,Haifa,pro
+45.0,909.0,Tel Aviv,pro
+31.0,795.0,Jerusalem,pro
+45.0,757.0,Tel Aviv,pro
+41.0,860.0,Tel Aviv,pro
+42.0,885.0,Jerusalem,basic
+41.0,862.0,Haifa,pro
+42.0,960.0,Jerusalem,pro
+41.0,886.0,Jerusalem,pro
+39.0,903.0,Jerusalem,pro
+32.0,757.0,Tel Aviv,pro
+40.0,809.0,Haifa,pro
+37.0,845.0,Jerusalem,pro
+44.0,799.0,Tel Aviv,pro
+39.0,824.0,Jerusalem,pro
+40.0,834.0,Tel Aviv,pro
+37.0,868.0,Tel Aviv,pro
+38.0,792.0,Haifa,basic
+40.0,772.0,Haifa,pro
+34.0,734.0,Jerusalem,basic
+41.0,729.0,Jerusalem,pro
+40.0,894.0,Haifa,pro
+35.0,793.0,Haifa,basic
+30.0,863.0,Tel Aviv,pro
+42.0,696.0,Tel Aviv,pro
+39.0,645.0,Jerusalem,pro
+38.0,716.0,Haifa,pro
+39.0,892.0,Haifa,pro
+47.0,885.0,Tel Aviv,pro
+40.0,827.0,Jerusalem,pro
+40.0,736.0,Haifa,pro
+34.0,790.0,Haifa,pro
+47.0,776.0,Jerusalem,pro
+44.0,772.0,Jerusalem,basic
+44.0,600.0,Tel Aviv,basic
+40.0,731.0,Tel Aviv,pro
+44.0,785.0,Jerusalem,pro
+41.0,921.0,Jerusalem,pro
+42.0,813.0,Jerusalem,pro
+39.0,912.0,Haifa,pro
+34.0,769.0,Tel Aviv,basic
+44.0,780.0,Haifa,basic
+32.0,488.0,Tel Aviv,pro
+39.0,837.0,Tel Aviv,pro
+39.0,844.0,Jerusalem,pro
+36.0,941.0,Jerusalem,pro
+42.0,761.0,Tel Aviv,pro
+39.0,808.0,Tel Aviv,basic
+38.0,744.0,Jerusalem,pro
+42.0,706.0,Haifa,basic
+38.0,743.0,Jerusalem,pro
+46.0,772.0,Haifa,pro
+41.0,908.0,Jerusalem,pro
+38.0,800.0,Jerusalem,pro
+32.0,737.0,Tel Aviv,pro
+35.0,811.0,Haifa,basic
+44.0,817.0,Jerusalem,pro
+40.0,746.0,Jerusalem,pro
+39.0,891.0,Jerusalem,pro
+47.0,649.0,Haifa,pro
+35.0,783.0,Tel Aviv,pro
+38.0,853.0,Jerusalem,pro
+38.0,693.0,Jerusalem,basic
+42.0,829.0,Jerusalem,pro
+57.0,465.0,Haifa,basic
+57.0,423.0,Jerusalem,pro
+52.0,315.0,Tel Aviv,pro
+64.0,364.0,Jerusalem,pro
+64.0,462.0,Jerusalem,pro
+58.0,415.0,Jerusalem,basic
+61.0,400.0,Jerusalem,pro
+54.0,422.0,Tel Aviv,pro
+58.0,436.0,Tel Aviv,pro
+67.0,365.0,Tel Aviv,basic
+61.0,385.0,Jerusalem,pro
+72.0,407.0,Haifa,pro
+56.0,373.0,Jerusalem,pro
+63.0,393.0,Tel Aviv,basic
+59.0,465.0,Haifa,pro
+63.0,352.0,Haifa,pro
+60.0,496.0,Jerusalem,pro
+57.0,494.0,Tel Aviv,basic
+56.0,314.0,Jerusalem,basic
+75.0,393.0,Jerusalem,pro
+60.0,417.0,Haifa,basic
+50.0,362.0,Jerusalem,basic
+57.0,363.0,Jerusalem,pro
+63.0,388.0,Tel Aviv,pro
+57.0,437.0,Jerusalem,pro
+67.0,374.0,Haifa,basic
+65.0,491.0,Jerusalem,pro
+59.0,414.0,Haifa,basic
+58.0,395.0,Tel Aviv,pro
+55.0,472.0,Jerusalem,pro
+57.0,431.0,Tel Aviv,basic
+53.0,418.0,Haifa,basic
+66.0,383.0,Jerusalem,basic
+68.0,491.0,Jerusalem,basic
+54.0,441.0,Tel Aviv,basic
+54.0,390.0,Haifa,pro
+51.0,321.0,Tel Aviv,basic
+55.0,419.0,Jerusalem,basic
+44.0,343.0,Haifa,pro
+54.0,314.0,Haifa,pro
+66.0,386.0,Haifa,basic
+58.0,414.0,Jerusalem,basic
+64.0,464.0,Jerusalem,basic
+58.0,414.0,Haifa,basic
+69.0,440.0,Jerusalem,basic
+61.0,339.0,Tel Aviv,basic
+58.0,399.0,Haifa,pro
+73.0,406.0,Jerusalem,basic
+58.0,443.0,Jerusalem,basic
+54.0,406.0,Tel Aviv,pro
+61.0,440.0,Haifa,basic
+60.0,375.0,Haifa,basic
+65.0,418.0,Jerusalem,pro
+55.0,421.0,Haifa,pro
+64.0,338.0,Haifa,pro
+64.0,409.0,Tel Aviv,pro
+57.0,384.0,Haifa,basic
+61.0,305.0,Tel Aviv,pro
+56.0,448.0,Haifa,basic
+72.0,382.0,Jerusalem,basic
+56.0,357.0,Haifa,basic
+58.0,381.0,Jerusalem,basic
+55.0,407.0,Haifa,pro
+58.0,475.0,Tel Aviv,pro
+60.0,392.0,Haifa,pro
+64.0,424.0,Jerusalem,pro
+57.0,469.0,Haifa,pro
+59.0,427.0,Tel Aviv,pro
+53.0,453.0,Jerusalem,basic
+56.0,376.0,Tel Aviv,basic
+74.0,439.0,Tel Aviv,basic
+65.0,397.0,Jerusalem,pro
+56.0,454.0,Tel Aviv,pro
+53.0,350.0,Jerusalem,basic
+55.0,361.0,Jerusalem,basic
+60.0,463.0,Jerusalem,basic
+60.0,390.0,Jerusalem,basic
+56.0,382.0,Tel Aviv,basic
+54.0,404.0,Haifa,pro
+67.0,366.0,Jerusalem,pro
+62.0,467.0,Jerusalem,pro
+58.0,338.0,Haifa,basic
+59.0,392.0,Tel Aviv,basic
+57.0,417.0,Tel Aviv,basic
+45.0,395.0,Haifa,pro
+61.0,360.0,Jerusalem,basic
+55.0,357.0,Tel Aviv,basic
+55.0,421.0,Jerusalem,pro
+57.0,348.0,Jerusalem,basic
+64.0,432.0,Tel Aviv,pro
+54.0,324.0,Jerusalem,basic
+53.0,372.0,Tel Aviv,pro
+63.0,402.0,Tel Aviv,basic
+64.0,337.0,Jerusalem,pro
+55.0,433.0,Haifa,basic
+63.0,399.0,Jerusalem,basic
+59.0,348.0,Haifa,pro
+62.0,324.0,Tel Aviv,basic
+54.0,322.0,Tel Aviv,pro
+64.0,403.0,Jerusalem,pro

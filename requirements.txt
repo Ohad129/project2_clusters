@@ -3,4 +3,5 @@ scikit-learn
 pandas
 matplotlib
 openai
+anthropic
 joblib

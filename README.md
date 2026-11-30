@@ -24,8 +24,18 @@ streamlit run app.py
 
 The app opens at `http://localhost:8501`.
 
-Enter your OpenAI API Key in the sidebar, or set the `OPENAI_API_KEY` environment variable.
-The default model is `gpt-4o-mini`.
+## LLM providers
+
+In the sidebar, choose your LLM provider, paste the API key of that provider, and optionally change the model name.
+
+| Provider | Default model | Optional environment variable |
+|---|---|---|
+| OpenAI | `gpt-4o-mini` | `OPENAI_API_KEY` |
+| Anthropic (Claude) | `claude-opus-5-5` | `ANTHROPIC_API_KEY` |
+| Google Gemini | `gemini-2.5-flash` | `GEMINI_API_KEY` |
+| Other (OpenAI-compatible) | enter your own | `LLM_API_KEY` |
+
+"Other" works with any provider that offers an OpenAI-compatible API, such as Groq, Mistral, DeepSeek, OpenRouter or a local Ollama server. Enter the provider's base URL and model name.
 
 ## Model file
 

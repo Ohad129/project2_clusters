@@ -86,7 +86,73 @@ def summarize_cluster(df, labels, cluster_id):
     return summary
 
 
-def name_cluster_with_llm(client, model_name, summary):
+# Supported LLM providers: default model, environment variable for the key,
+# and the API address (for providers that use the OpenAI-compatible format)
+PROVIDERS = {
+    "OpenAI": {
+        "model": "gpt-4o-mini",
+        "env_key": "OPENAI_API_KEY",
+        "base_url": None,
+    },
+    "Anthropic (Claude)": {
+        "model": "claude-opus-5-5",
+        "env_key": "ANTHROPIC_API_KEY",
+        "base_url": None,
+    },
+    "Google Gemini": {
+        "model": "gemini-2.5-flash",
+        "env_key": "GEMINI_API_KEY",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    },
+    "Other (OpenAI-compatible)": {
+        "model": "",
+        "env_key": "LLM_API_KEY",
+        "base_url": "",
+    },
+}
+
+
+def ask_llm(provider, api_key, model_name, base_url, prompt):
+    """Sends a prompt to the selected LLM provider and returns the answer text."""
+    if provider == "Anthropic (Claude)":
+        import anthropic
+        client = anthropic.Anthropic(api_key=api_key)
+        response = client.messages.create(
+            model=model_name,
+            max_tokens=16000,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        if response.stop_reason == "refusal":
+            raise ValueError("The model declined to answer")
+        text = ""
+        for i in range(len(response.content)):
+            if response.content[i].type == "text":
+                text = text + response.content[i].text
+        return text
+
+    # OpenAI, Gemini and any other OpenAI-compatible provider
+    from openai import OpenAI
+    if base_url:
+        client = OpenAI(api_key=api_key, base_url=base_url)
+    else:
+        client = OpenAI(api_key=api_key)
+    response = client.chat.completions.create(
+        model=model_name,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return response.choices[0].message.content
+
+
+def parse_json(text):
+    """Takes the JSON part out of the LLM answer (from the first { to the last })."""
+    start = text.find("{")
+    end = text.rfind("}")
+    if start == -1 or end == -1:
+        raise ValueError(f"The LLM did not return JSON: {text}")
+    return json.loads(text[start:end + 1])
+
+
+def name_cluster_with_llm(llm, summary):
     """Sends a cluster summary to the LLM and gets back a name and a description."""
     prompt = (
         "You are a data analyst. Below is a summary of one customer segment found "
@@ -95,16 +161,11 @@ def name_cluster_with_llm(client, model_name, summary):
         '{"name": "...", "description": "..."}\n\n'
         + json.dumps(summary, ensure_ascii=False)
     )
-    response = client.chat.completions.create(
-        model=model_name,
-        messages=[{"role": "user", "content": prompt}],
-        response_format={"type": "json_object"},
-    )
-    result = json.loads(response.choices[0].message.content)
+    result = parse_json(ask_llm(llm["provider"], llm["api_key"], llm["model"], llm["base_url"], prompt))
     return result.get("name", ""), result.get("description", "")
 
 
-def ask_llm_best_k(client, model_name, wcss_table):
+def ask_llm_best_k(llm, wcss_table):
     """Bonus: asks the LLM which K is best according to the WCSS table."""
     prompt = (
         "Below is an elbow table (K and WCSS) from K-Means. Choose the best K "
@@ -112,18 +173,8 @@ def ask_llm_best_k(client, model_name, wcss_table):
         '{"k": <int>, "reason": "..."}\n\n'
         + wcss_table.to_json(orient="records")
     )
-    response = client.chat.completions.create(
-        model=model_name,
-        messages=[{"role": "user", "content": prompt}],
-        response_format={"type": "json_object"},
-    )
-    result = json.loads(response.choices[0].message.content)
+    result = parse_json(ask_llm(llm["provider"], llm["api_key"], llm["model"], llm["base_url"], prompt))
     return int(result["k"]), result.get("reason", "")
-
-
-def get_client(api_key):
-    from openai import OpenAI
-    return OpenAI(api_key=api_key)
 
 
 def model_to_bytes(model, scaler, feature_columns):
@@ -144,10 +195,23 @@ def model_to_bytes(model, scaler, feature_columns):
 st.title("Segment Studio - Automatic Segmentation")
 
 with st.sidebar:
-    st.header("LLM Settings")
-    api_key = st.text_input("OpenAI API Key", type="password",
-                            value=os.environ.get("OPENAI_API_KEY", ""))
-    model_name = st.text_input("Model", value="gpt-4o-mini")
+    st.header("LLM settings")
+    provider = st.selectbox("LLM provider", list(PROVIDERS.keys()))
+    settings = PROVIDERS[provider]
+    api_key = st.text_input("API key", type="password",
+                            value=os.environ.get(settings["env_key"], ""),
+                            key=f"api_key_{provider}",
+                            help="Paste the API key of the selected provider")
+    model_name = st.text_input("Model", value=settings["model"],
+                               key=f"model_{provider}",
+                               help="Any model name the selected provider supports")
+    base_url = settings["base_url"]
+    if provider == "Other (OpenAI-compatible)":
+        base_url = st.text_input("Base URL", key="base_url_other",
+                                 placeholder="https://api.example.com/v1",
+                                 help="The OpenAI-compatible address of your provider")
+
+llm = {"provider": provider, "api_key": api_key, "model": model_name, "base_url": base_url}
 
 # ---------------- Step 1 ----------------
 st.header("Step 1 - Load a CSV file")
@@ -202,11 +266,10 @@ if "elbow" in st.session_state:
             st.success(f"Best K by Silhouette: {int(best_row['K'])}")
         else:
             if not api_key:
-                st.error("An API Key is required in the sidebar to ask the LLM")
+                st.error("An API key is required in the sidebar to ask the LLM")
             else:
                 try:
-                    client = get_client(api_key)
-                    best_k, reason = ask_llm_best_k(client, model_name, elbow[["K", "WCSS"]])
+                    best_k, reason = ask_llm_best_k(llm, elbow[["K", "WCSS"]])
                     st.session_state["chosen_k"] = best_k
                     st.success(f"The LLM chose K={best_k}: {reason}")
                 except Exception as e:
@@ -261,16 +324,15 @@ if "cluster_table" in st.session_state:
     st.header("Step 4 - Names and descriptions with the LLM")
     if st.button("Name the clusters"):
         if not api_key:
-            st.error("An API Key is required in the sidebar")
+            st.error("An API key is required in the sidebar")
         else:
-            client = get_client(api_key)
             labels = st.session_state["labels"]
             table = st.session_state["cluster_table"].copy()
             try:
                 for i in range(len(table)):
                     cid = table.loc[i, "cluster_id"]
                     summary = summarize_cluster(df, labels, cid)
-                    name, desc = name_cluster_with_llm(client, model_name, summary)
+                    name, desc = name_cluster_with_llm(llm, summary)
                     table.loc[i, "name"] = name
                     table.loc[i, "description"] = desc
                 st.session_state["named_table"] = table
